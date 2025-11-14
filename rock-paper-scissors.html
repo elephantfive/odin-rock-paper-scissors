@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function playGame() {
+            humanScore = 0;
+            computerScore = 0;
+
+            function getComputerChoice() {
+                const rand = Math.random();
+                if (rand <= 0.33) {
+                    return("rock");
+                } else if (rand <= 0.66) {
+                    return("paper");
+                } else {
+                    return("scissors");
+                }
+            }
+
+            function getHumanChoice() {
+                const choice = prompt();
+                return(choice.toLowerCase());
+            }
+
+            function playRound(humanChoice = getHumanChoice(), computerChoice = getComputerChoice()) {
+                if (computerChoice === humanChoice) {
+                    console.log("You tied!");
+                } else if (computerChoice === "rock") {
+                    if (humanChoice === "scissors") {
+                        console.log("You lose! Rock beats scissors.");
+                        computerScore++;
+                    } else {
+                        console.log("You win! Paper beats rock.");
+                        humanScore++;
+                    }
+                } else if (computerChoice === "paper") {
+                    if (humanChoice === "rock") {
+                        console.log("You lose! Paper beats rock.");
+                        computerScore++;
+                    } else {
+                        console.log("You win! Scissors beats paper.");
+                        humanScore++;
+                    }
+                } else {
+                    if (humanChoice === "paper") {
+                        console.log("You lose! Scissors beats rock.");
+                        computerScore++;
+                    } else {
+                        console.log("You win! Rock beats scissors.");
+                        humanScore++;
+                    }
+                }
+                console.log(`Human score: ${humanScore}`);
+                console.log(`Computer score: ${computerScore}`);
+            }
+            for(let i = 1; i <=5; i++) {
+                playRound();
+            }
+        }
+    </script>
+    
+</body>
+</html>
