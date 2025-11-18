@@ -4,12 +4,42 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <style>
+        ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+        }
+    </style>
 </head>
 <body>
+    <div class="Buttons">
+        <ul>
+            <li><button>Rock</button></li>
+            <li><button>Paper</button></li>
+            <li><button>Scissors</button></li>
+        </ul>
+    </div>
+    <div>
+        <p class="result"></p>
+        <p class="score"></p>
+    </div>
+    </body>
     <script>
         function playGame() {
             humanScore = 0;
             computerScore = 0;
+
+            const result = document.querySelector(".result");
+            const score = document.querySelector(".score");
+            const buttons = document.querySelectorAll("button");
+
+            buttons.forEach(button => {
+                button.addEventListener("click", (event) => {
+                    playRound(event.target.textContent);
+            });
+            })
+            
 
             function getComputerChoice() {
                 const rand = Math.random();
@@ -18,27 +48,19 @@
                 "Scissors";
             }
 
-            function getHumanChoice() {
-                let choice = prompt()
-                return(choice[0].toUpperCase() + choice.slice(1).toLowerCase());
-            }
-
-
-
-            function playRound(humanChoice = getHumanChoice(), computerChoice = getComputerChoice()) {
-                
+            function playRound(humanChoice, computerChoice = getComputerChoice()) {
                 function win() {
-                    console.log(`You win! ${humanChoice} beats ${computerChoice}`)
+                    result.textContent = `You win this round! ${humanChoice} beats ${computerChoice}`
                     humanScore++
                 }
 
                 function lose() {
-                    console.log(`You lose! ${computerChoice} beats ${humanChoice}`)
+                    result.textContent = `You lose this round! ${computerChoice} beats ${humanChoice}`
                     computerScore++
                 }
                 
                 if (computerChoice === humanChoice) {
-                    console.log("You tied!");
+                    result.textContent = "This round is a tie!";
                 } else if (computerChoice === "Rock") {
                     humanChoice === "Scissors" ? lose() : win()
                 } else if (computerChoice === "Paper") {
@@ -46,13 +68,14 @@
                 } else {
                     humanChoice === "Paper" ? lose() : win()
                 }
-                console.log(`Human score: ${humanScore}`);
-                console.log(`Computer score: ${computerScore}`);
-            }
-            for(let i = 1; i <=5; i++) {
-                playRound();
+                score.textContent = `Human score: ${humanScore} | Computer score: ${computerScore}`;
+                if (humanScore > 4 || computerScore > 4) {
+                    score.textContent = '';
+                    result.textContent = (humanScore > computerScore) ? "You win the game!" : "You lose the game!"
+                }
             }
         }
+        playGame()
     </script>
     
 </body>
